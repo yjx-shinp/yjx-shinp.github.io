@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="杨进潇（见山）— 前平安人寿管理者，北川枇杷连接者。保险8年，枇杷18年。">
+<meta property="og:title" content="杨进潇 · 见山">
+<meta property="og:description" content="保险八年，枇杷十八年。从北川山上出发，又回到北川山上。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<title>杨进潇 · 见山</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔️</text></svg>">
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --bg: #faf8f4;
+    --bg-warm: #f5f0e8;
+    --text: #2c2420;
+    --text-light: #5c5248;
+    --green: #2d4a3e;
+    --green-light: #3d6a54;
+    --gold: #c27832;
+    --gold-light: #e8b44c;
+    --white: #ffffff;
+    --border: #e0d8cc;
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --font-cn: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Songti SC", "SimSun", "KaiTi", serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    --max-width: 720px;
+    --section-gap: 96px;
+    --para-gap: 1.75em;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== Typography ===== */
+  h1, h2, h3 { font-weight: 500; }
+  h1 { font-size: 2.4rem; letter-spacing: 0.04em; }
+  h2 { font-size: 1.5rem; color: var(--green); margin-bottom: 1.2em; letter-spacing: 0.02em; }
+  h3 { font-size: 1.05rem; margin-bottom: 0.5em; }
+
+  .serif { font-family: var(--font-cn); }
+
+  /* ===== Layout ===== */
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding-top: var(--section-gap);
+  }
+
+  /* ===== Nav ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(250,248,244,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-name { font-weight: 500; font-size: 1rem; color: var(--green); text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-light); font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding-top: 140px;
+    padding-bottom: 64px;
+    text-align: center;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -40px; left: 50%; transform: translateX(-50%);
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(61,106,84,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: var(--font-cn);
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero .alias {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 24px;
+    letter-spacing: 0.06em;
+  }
+  .hero .tagline {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.9;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .hero .divider {
+    width: 40px; height: 2px;
+    background: var(--gold);
+    margin: 28px auto;
+    border-radius: 1px;
+  }
+  .hero-mountains {
+    margin-top: 40px;
+    opacity: 0.22;
+    color: var(--green);
+  }
+  .hero-mountains svg { width: 100%; max-width: 400px; height: auto; }
+
+  /* ===== Section labels ===== */
+  .section-num {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ===== About ===== */
+  .about p { margin-bottom: var(--para-gap); color: var(--text-light); }
+
+  /* ===== Values ===== */
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .value-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 28px 24px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .value-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .value-card .icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+  .value-card h3 {
+    font-size: 1rem;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .value-card p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ===== Timeline ===== */
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding-left: 24px;
+  }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -25px; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .timeline-item .year {
+    font-size: 0.82rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+  }
+  .timeline-item .event {
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .timeline-item .detail {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  /* ===== Loquat section ===== */
+  .loquat-block {
+    background: linear-gradient(135deg, #faf6ee 0%, #f2ead8 100%);
+    border-radius: 12px;
+    padding: 36px 28px;
+    border: 1px solid #e8dcc4;
+  }
+  .loquat-block .big-quote {
+    font-family: var(--font-cn);
+    font-size: 1.25rem;
+    line-height: 2;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .loquat-block .attribution {
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+
+  /* ===== Articles section ===== */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .article-card {
+    text-decoration: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: block;
+  }
+  .article-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .article-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--gold);
+    background: #faf3e4;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .article-card h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .article-meta {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== Now section ===== */
+  .now-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .now-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.98rem;
+  }
+  .now-list li:last-child { border-bottom: none; }
+  .now-list .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-light);
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Contact ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .contact-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .contact-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .contact-card .label {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+  .contact-card .info {
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    margin-top: var(--section-gap);
+    padding: 48px 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  footer p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+  }
+  footer .mountain {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+
+  /* ===== Reveal animation ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 600px) {
+    :root {
+      --section-gap: 64px;
+    }
+    h1 { font-size: 1.8rem; }
+    .hero { padding-top: 100px; }
+    .values-grid,
+    .contact-grid,
+    .articles-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.82rem; }
+    .timeline-item { padding-left: 16px; }
+    .loquat-block .big-quote { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-name serif">见山</a>
+    <ul class="nav-links">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#career">经历</a></li>
+      <li><a href="#loquat">枇杷</a></li>
+      <li><a href="#articles">文章</a></li>
+      <li><a href="#now">当下</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero container reveal">
+  <h1 class="serif">杨进潇</h1>
+  <p class="alias">见山</p>
+  <div class="divider"></div>
+  <p class="tagline">
+    保险八年，枇杷十八年。<br>
+    从北川山上出发，又回到北川山上。<br>
+    一直在找那条连接人和人的"线"。
+  </p>
+  <div class="hero-mountains">
+    <svg viewBox="0 0 400 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 80 L0 45 L55 18 L90 32 L145 8 L200 28 L260 12 L310 35 L355 20 L400 48 L400 80Z" fill="currentColor"/>
+    </svg>
+  </div>
+</header>
+
+<!-- About -->
+<section id="about" class="container reveal">
+  <p class="section-num">01 / 关于我</p>
+  <h2>我是谁</h2>
+  <div class="about">
+    <p>杨进潇，1992年生于四川绵阳北川擂鼓镇茶坊村。母亲和父亲九十年代一锄头一锄头在这片山上开出地、种下枇杷树。</p>
+    <p>2008年地震中母亲遇难。那年我十六岁。人生从此分为两段。</p>
+    <p>2017年加入平安人寿，从续期后台和孤儿单面访做起。八年，从三台到江油到安州，带的团队从17人到55人到91人。做客户经营、流程搭建、团队管理、课程设计。完整的保险从业路径。</p>
+    <p>2025年底离开平台，回到北川老屋。八年的经验和方法论都在——现在是一个人在山上，把这些东西理清楚，找下一步的方向。</p>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="container reveal">
+  <p class="section-num">02 / 价值锚点</p>
+  <h2>我相信什么</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="icon">⛰️</div>
+      <h3>责任优先</h3>
+      <p>先照顾家人、团队与客户的实际利益。自由在责任之后。</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">🌳</div>
+      <h3>真实不做作</h3>
+      <p>不夸大、不包装。用事实说话，用数据说话。</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">🔗</div>
+      <h3>长期主义</h3>
+      <p>看可持续的价值与信任。一条线维持十八年，比一次交易重要。</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">🤲</div>
+      <h3>可落地的温度</h3>
+      <p>温柔但有方法。有感性的连接，也有理性的执行。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Career -->
+<section id="career" class="container reveal">
+  <p class="section-num">03 / 职业之路</p>
+  <h2>八年保险，三次转身</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <p class="year">2017.09</p>
+      <p class="event">入职平安人寿</p>
+      <p class="detail">续期后台 + 孤儿单面访。从最具体的事做起。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="year">2018 — 2019</p>
+      <p class="event">三台，带第一个团队（17人）</p>
+      <p class="detail">开始做家访、早会、收入面谈。管理不是管人，是帮人。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="year">2020 — 2022</p>
+      <p class="event">江油，团队扩展至55人</p>
+      <p class="detail">搭建客户分层体系。孤儿单项目从0到1。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="year">2023 — 2025</p>
+      <p class="event">安州，团队达91人峰值</p>
+      <p class="detail">课程设计、高客沙龙、销售培训。形成完整方法论。</p>
+    </div>
+    <div class="timeline-item">
+      <p class="year">2025.12</p>
+      <p class="event">离开平台，回到起点</p>
+      <p class="detail">八年积累了完整的方法论。选择在价值观和健康出问题之前停下来，重新校准方向。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Loquat -->
+<section id="loquat" class="container reveal">
+  <p class="section-num">04 / 枇杷与连接</p>
+  <h2>一条十八年的"线"</h2>
+  <div class="loquat-block">
+    <p class="big-quote">
+      "不是枇杷。是这条线。<br>
+      一条让每年五月有人想起北川、<br>
+      想起那片山、<br>
+      想起那些熬过地震还在结果的枇杷树的线。"
+    </p>
+    <p class="attribution">
+      — 2014年大学二年级开始，每年5月12日前后写一篇枇杷文。<br>
+      父亲在山上守了二十多年的枇杷树，是这条线的起点。
+    </p>
+  </div>
+</section>
+
+<!-- Articles -->
+<section id="articles" class="container reveal">
+  <p class="section-num">05 / 文章</p>
+  <h2>写过的字</h2>
+  <p style="color:var(--text-light);margin-bottom:28px;margin-top:-0.5em;">
+    文字是连接人和人的"线"。枇杷文写了十八年，保险专业文章也一直在积累。
+  </p>
+  <div class="articles-grid">
+    <a href="articles/loquat-2025.html" class="article-card">
+      <span class="article-tag">枇杷文</span>
+      <h3>第十八年的枇杷</h3>
+      <p class="article-meta">2025年5月 · 一条线维持了十八年，不是为了卖枇杷</p>
+    </a>
+    <a href="articles/why-i-left.html" class="article-card">
+      <span class="article-tag">随笔</span>
+      <h3>我为什么离开平安</h3>
+      <p class="article-meta">2026年1月 · 不是一时冲动，是价值观和身体同时到了临界</p>
+    </a>
+    <a href="articles/insurance-trust.html" class="article-card">
+      <span class="article-tag">保险</span>
+      <h3>保险业的信任危机</h3>
+      <p class="article-meta">2024年10月 · 返佣、销售误导和代理人制度的困境</p>
+    </a>
+    <a href="articles/management-home-visit.html" class="article-card">
+      <span class="article-tag">管理</span>
+      <h3>家访式管理：为什么我敲了91个人的门</h3>
+      <p class="article-meta">2024年7月 · 管理不是管人，是帮人</p>
+    </a>
+  </div>
+</section>
+
+<!-- Now -->
+<section id="now" class="container reveal">
+  <p class="section-num">06 / 当下</p>
+  <h2>现在在做什么</h2>
+  <ul class="now-list">
+    <li>
+      <span class="dot"></span>
+      <span>整理八年保险和管理经验，写成可复用的方法论和课程。</span>
+    </li>
+    <li>
+      <span class="dot"></span>
+      <span>写文章——枇杷文、保险专业文章、个人随笔。文字是连接人的线。</span>
+    </li>
+    <li>
+      <span class="dot"></span>
+      <span>探索下一步：保险/大健康/大养老的咨询、培训与项目合作。</span>
+    </li>
+    <li>
+      <span class="dot"></span>
+      <span>也在看乡村旅游和农产品体验的可能性——把山里的好东西连接出去。</span>
+    </li>
+    <li>
+      <span class="dot"></span>
+      <span>住在北川老屋。做饭、读书、看山。恢复身体，也恢复节奏。</span>
+    </li>
+  </ul>
+</section>
+
+<!-- Contact -->
+<section class="container reveal">
+  <p class="section-num">07 / 连接</p>
+  <h2>开放合作与推荐</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <p class="label">意向领域</p>
+      <p class="info">保险 · 大健康 · 大养老 · 销售管理</p>
+    </div>
+    <div class="contact-card">
+      <p class="label">合作方式</p>
+      <p class="info">咨询 · 培训 · 课程设计 · 项目合作</p>
+    </div>
+    <div class="contact-card">
+      <p class="label">沟通风格</p>
+      <p class="info">直截了当，先结论后理由，用事实说话</p>
+    </div>
+    <div class="contact-card">
+      <p class="label">决策偏好</p>
+      <p class="info">稳健优先，看长期价值。快决策时列三种方案比风险</p>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:32px;color:var(--text-light);font-size:0.92rem;">
+    联系方式请通过微信或其他渠道获取 · 目前在北川，线下面谈也欢迎
+  </p>
+</section>
+
+<!-- Footer -->
+<footer class="reveal">
+  <p class="mountain">🏔️</p>
+  <p>杨进潇 · 见山 · 北川</p>
+  <p style="margin-top:4px;">2026 · 回到山上，也回到自己</p>
+</footer>
+
+<!-- Scripts -->
+<script>
+(function() {
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+})();
+</script>
+
+</body>
+</html>
